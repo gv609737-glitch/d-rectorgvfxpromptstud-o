@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRAME// — Yapay Zekâ Film Yönetmeni</title>
+<style>
+:root{--bg:#090b0d;--panel:#111519;--panel2:#171d21;--line:#293238;--txt:#edf2f1;--muted:#9aa8a6;--lime:#c8ff42;--cyan:#82d8dc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1c2929 0,transparent 38%),var(--bg);color:var(--txt);font:15px/1.5 Inter,Arial,sans-serif}
+header{padding:26px clamp(18px,5vw,70px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px}
+.logo{font-weight:900;letter-spacing:2px;font-size:22px}.logo span{color:var(--lime)}header small{color:var(--muted)}
+main{max-width:1320px;margin:auto;padding:34px clamp(16px,4vw,54px) 70px}
+.eyebrow{color:var(--lime);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,58px);line-height:1.03;max-width:800px;margin:12px 0}
+.intro{color:var(--muted);max-width:760px;margin-bottom:30px}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);gap:18px}
+.panel{background:linear-gradient(145deg,var(--panel),#0e1215);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.panel h2{font-size:17px;margin:0 0 17px}.sub{font-size:12px;color:var(--muted);margin:-10px 0 16px}
+label{display:block;color:#dbe3e1;font-size:12px;font-weight:700;margin:0 0 7px}
+textarea,input,select{width:100%;background:#090e11;color:var(--txt);border:1px solid #344047;border-radius:9px;padding:12px;font:inherit;outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--lime)}textarea{min-height:120px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:15px}
+.hint{font-size:11px;color:var(--muted);margin-top:6px}
+button{border:0;border-radius:9px;padding:13px 18px;background:var(--lime);color:#10150a;font-weight:900;cursor:pointer}
+button.secondary{background:#202a2d;color:var(--txt);border:1px solid var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.output{white-space:pre-wrap;min-height:240px;background:#080c0e;border:1px solid #303b40;border-radius:10px;padding:15px;color:#e5efed;font:13px/1.65 ui-monospace,Consolas,monospace}
+.tag{display:inline-block;color:var(--cyan);font-size:10px;letter-spacing:1px;margin-bottom:9px}
+.library{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.item{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px}
+.item b{display:block;font-size:13px}.item p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.note{color:var(--muted);font-size:12px;border-left:2px solid var(--lime);padding:8px 12px;margin-top:15px}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">FRAME<span>//</span></div><small>YAPAY ZEKÂ FİLM YÖNETMENİ · SİNEMATOGRAFİ ASİSTANI</small></header>
+<main>
+<div class="eyebrow">Yaratıcı kontrol sende</div>
+<h1>Sahneni tarif et.<br>Çekimini yönet.</h1>
+<p class="intro">Sahne fikrini yaz, çekim kararlarını Türkçe seçeneklerle belirle. Araç, seçtiğin yönetmenlik ve görüntü yönetmenliği kararlarını İngilizce üretim istemine dönüştürür.</p>
+<div class="layout">
+<section>
+<div class="panel">
+<h2>01 / Sahne ve üretim bilgisi</h2>
+<div class="field"><label for="scene">Sahne fikrin veya mevcut istemin</label><textarea id="scene" placeholder="Örnek: Yağmurlu bir gecede, neon ışıklı sokakta yürüyen genç bir adam aniden arkasına döner..."></textarea><div class="hint">Sahneni Türkçe yazabilirsin. Karakter, mekân, eylem ve önemli ayrıntıları belirt.</div></div>
+<div class="grid">
+<div class="field"><label for="type">Üretim türü</label><select id="type"><option value="AI video">Yapay zekâ videosu</option><option value="AI image">Yapay zekâ görseli</option><option value="CGI / 3D animation">Bilgisayar üretimi görüntü / 3B animasyon</option><option value="VFX compositing">Görsel efekt / görüntü birleştirme</option><option value="live-action film">Canlı çekim / film</option></select></div>
+<div class="field"><label for="platform">Üretim aracı</label><select id="platform"><option>Modelden bağımsız</option><option>Kling</option><option>Google Veo</option><option>Runway</option><option>Higgsfield</option><option>Midjourney</option><option>Flux</option><option>Nano Banana</option></select></div>
+<div class="field"><label for="ratio">Görüntü oranı</label><select id="ratio"><option value="16:9">Yatay — 16:9</option><option value="9:16">Dikey — 9:16</option><option value="1:1">Kare — 1:1</option><option value="2.39:1">Geniş sinema — 2.39:1</option><option value="4:3">Klasik — 4:3</option></select></div>
+<div class="field"><label for="quality">Çözünürlük ve kare hızı</label><select id="quality"><option>4K, 24 kare/saniye</option><option>4K, 30 kare/saniye</option><option>4K, 60 kare/saniye</option><option>8K, 24 kare/saniye</option><option>Full HD, 24 kare/saniye</option><option>Full HD, 30 kare/saniye</option></select></div>
+</div></div>
+<div class="panel"><h2>02 / Kadraj ve kamera</h2><div class="grid">
+<div class="field"><label for="shot">Çekim ölçeği / plan</label><select id="shot"><option value="extreme wide shot">Aşırı geniş plan</option><option value="wide shot">Genel / geniş plan</option><option value="full body shot">Tam boy plan</option><option value="medium long shot">Diz plan</option><option value="medium shot">Bel plan</option><option value="medium close-up">Göğüs plan</option><option value="close-up">Yakın plan</option><option value="extreme close-up">Çok yakın plan</option><option value="detail shot">Ayrıntı planı</option><option value="two shot">İkili plan</option><option value="establishing shot">Mekânı tanıtan açılış planı</option><option value="over-the-shoulder shot">Omuz üstü plan</option></select></div>
+<div class="field"><label for="angle">Kamera açısı</label><select id="angle"><option value="eye-level angle">Göz hizası</option><option value="low angle">Alçak açı</option><option value="high angle">Yüksek açı</option><option value="bird's-eye view">Kuş bakışı</option><option value="worm's-eye view">Solucan bakışı</option><option value="Dutch angle">Eğik / yatık açı</option><option value="overhead angle">Tam tepeden açı</option><option value="ground-level angle">Zemin hizası</option><option value="shoulder-level angle">Omuz hizası</option><option value="hip-level angle">Bel hizası</option></select></div>
+<div class="field"><label for="pov">Bakış açısı</label><select id="pov"><option value="objective camera perspective">Nesnel kamera bakışı</option><option value="first-person point of view">Birinci şahıs — karakterin gözünden</option><option value="third-person perspective">Üçüncü şahıs bakışı</option><option value="over-the-shoulder perspective">Omuz üzerinden bakış</option><option value="character's subjective point of view">Karakterin öznel bakışı</option><option value="observer perspective">Gözlemci bakışı</option><option value="security camera perspective">Güvenlik kamerası bakışı</option><option value="drone aerial perspective">Havadan drone bakışı</option></select></div>
+<div class="field"><label for="movement">Kamera hareketi</label><select id="movement"><option value="locked-off static camera">Sabit kamera</option><option value="slow dolly-in">Yavaşça konuya yaklaşma</option><option value="dolly-out">Konudan uzaklaşma</option><option value="pan left">Sola yatay dönüş</option><option value="pan right">Sağa yatay dönüş</option><option value="tilt up">Yukarı eğilme</option><option value="tilt down">Aşağı eğilme</option><option value="tracking shot following the subject">Özneyi takip etme</option><option value="orbiting camera movement">Öznenin çevresinde dönme</option><option value="handheld camera movement">Elde kamera hareketi</option><option value="crane shot">Vinç hareketi</option><option value="drone aerial movement">Havadan drone hareketi</option><option value="whip pan">Hızlı yatay savrulma</option><option value="push-in with a rapid zoom">Hızlı yakınlaştırma</option><option value="pull focus">Netliği bir konudan diğerine aktarma</option><option value="steadicam movement">Sarsıntısız hareketli kamera</option></select></div>
+<div class="field"><label for="lens">Lens / odak uzaklığı</label><select id="lens"><option value="18mm ultra-wide-angle lens">18 mm — ultra geniş açı</option><option value="24mm wide-angle lens">24 mm — geniş açı</option><option value="35mm cinematic lens">35 mm — sinematik doğal geniş açı</option><option value="50mm standard lens">50 mm — doğal perspektif</option><option value="85mm portrait lens">85 mm — portre ve arka plan sıkıştırma</option><option value="100mm macro lens">100 mm — makro / ayrıntı</option><option value="telephoto lens">Telefoto lens</option><option value="anamorphic cinema lens">Anamorfik sinema lensi</option></select></div>
+<div class="field"><label for="focus">Netlik ve alan derinliği</label><select id="focus"><option value="shallow depth of field with soft background bokeh">Sığ alan derinliği — bulanık arka plan</option><option value="deep depth of field with foreground and background in focus">Geniş alan derinliği — her yer net</option><option value="rack focus between foreground and background">Ön ve arka plan arasında netlik aktarımı</option><option value="sharp focus on the subject">Özne üzerinde keskin netlik</option><option value="soft focus">Yumuşak netlik</option><option value="selective focus">Seçici netlik</option></select></div>
+</div></div>
+<div class="panel"><h2>03 / Işık, renk dünyası ve atmosfer</h2><div class="grid">
+<div class="field"><label for="light">Işıklandırma biçimi</label><select id="light"><option value="soft natural cinematic lighting">Yumuşak doğal sinematik ışık</option><option value="three-point lighting setup">Üç noktalı ışık düzeni</option><option value="Rembrandt lighting">Rembrandt ışığı — yüzde üçgen gölge</option><option value="butterfly lighting">Kelebek ışığı — burun altında kelebek gölgesi</option><option value="split lighting">Bölünmüş yüz ışığı</option><option value="hard side lighting">Sert yandan ışık</option><option value="soft side lighting">Yumuşak yandan ışık</option><option value="strong backlight and rim lighting">Güçlü arka ve kenar ışığı</option><option value="silhouette lighting">Silüet ışıklandırması</option><option value="volumetric light beams through haze">Pus içinden geçen hacimsel ışık huzmeleri</option><option value="neon practical lighting">Neon ve sahne içi ışık kaynakları</option><option value="golden hour sunlight">Altın saat güneş ışığı</option><option value="overcast diffused daylight">Bulutlu havada dağılmış gün ışığı</option><option value="low-key dramatic lighting">Karanlık ve dramatik ışıklandırma</option><option value="high-key bright soft lighting">Aydınlık ve yumuşak ışıklandırma</option><option value="top lighting">Üstten ışık</option><option value="underlighting">Alttan ışık</option><option value="motivated practical lighting">Mekândaki gerçek ışık kaynaklarına dayalı ışık</option></select></div>
+<div class="field"><label for="mood">Duygu ve atmosfer</label><select id="mood"><option value="dark mysterious atmosphere">Karanlık ve gizemli</option><option value="tense unsettling atmosphere">Gerilimli ve tedirgin edici</option><option value="horror atmosphere">Korkutucu ve ürpertici</option><option value="dreamlike surreal atmosphere">Düşsel ve gerçeküstü</option><option value="warm nostalgic atmosphere">Sıcak ve nostaljik</option><option value="lonely melancholic atmosphere">Yalnız ve melankolik</option><option value="calm peaceful atmosphere">Sakin ve huzurlu</option><option value="epic grand atmosphere">Destansı ve görkemli</option><option value="luxurious sophisticated atmosphere">Lüks ve sofistike</option><option value="energetic chaotic atmosphere">Enerjik ve kaotik</option><option value="romantic intimate atmosphere">Romantik ve samimi</option><option value="raw documentary realism">Ham ve belgesel gerçekçiliği</option><option value="futuristic sterile atmosphere">Gelecekçi ve steril</option><option value="playful cheerful atmosphere">Neşeli ve eğlenceli</option></select></div>
+<div class="field"><label for="palette">Renk dünyası ve renk paleti</label><select id="palette"><option value="warm amber and teal color palette">Sıcak kehribar ve mavi-yeşil</option><option value="cool blue monochromatic palette">Soğuk mavi tek renk paleti</option><option value="orange and teal cinematic grade">Turuncu ve mavi-yeşil sinema renkleri</option><option value="muted desaturated colors">Soluk ve düşük doygunluklu renkler</option><option value="high contrast black and white">Yüksek karşıtlıklı siyah-beyaz</option><option value="pastel soft color palette">Yumuşak pastel renkler</option><option value="neon magenta and cyan palette">Neon eflatun ve camgöbeği</option><option value="earthy natural color palette">Toprak tonları ve doğal renkler</option><option value="rich saturated colors">Zengin ve doygun renkler</option><option value="dark green and amber palette">Koyu yeşil ve kehribar</option></select></div>
+<div class="field"><label for="contrast">Renk karşıtlığı, ton ve görüntü dokusu</label><select id="contrast"><option value="balanced cinematic contrast with subtle film grain">Dengeli sinematik karşıtlık ve hafif film dokusu</option><option value="high contrast deep shadows">Yüksek karşıtlık ve derin gölgeler</option><option value="low contrast soft tonal range">Düşük karşıtlık ve yumuşak tonlar</option><option value="clean digital image with crisp details">Temiz dijital görüntü ve belirgin ayrıntılar</option><option value="organic 35mm film texture and fine grain">Doğal 35 mm film dokusu ve ince gren</option><option value="soft highlights and lifted shadows">Yumuşak parlak alanlar ve açılmış gölgeler</option></select></div>
+</div><div class="note">Renk dünyası; ana renkleri, sıcak-soğuk dengesini, renk doygunluğunu, parlak ve gölge tonlarını birlikte belirler. Sahnenin duygusunu destekleyen paleti seç.</div></div>
+<div class="panel"><h2>04 / Oyuncu, hareket ve devamlılık</h2><div class="grid">
+<div class="field"><label for="blocking">Karakter konumlandırması</label><select id="blocking"><option value="natural balanced subject blocking">Doğal ve dengeli karakter yerleşimi</option><option value="subject centered in frame">Karakter kadrajın merkezinde</option><option value="subject positioned on the left third">Karakter sol üçte birlik alanda</option><option value="subject positioned on the right third">Karakter sağ üçte birlik alanda</option><option value="foreground subject with layered background">Ön planda karakter, katmanlı arka plan</option><option value="silhouette framed against the environment">Mekâna karşı silüet olarak karakter</option><option value="negative space composition">Boş alanı vurgulayan kadraj</option></select></div>
+<div class="field"><label for="direction">Ekran ve hareket yönü</label><select id="direction"><option value="preserve consistent screen direction and spatial continuity">Ekran yönü ve mekânsal devamlılık korunsun</option><option value="subject moves from left to right across frame">Karakter soldan sağa ilerlesin</option><option value="subject moves from right to left across frame">Karakter sağdan sola ilerlesin</option><option value="subject approaches directly toward camera">Karakter kameraya doğru yaklaşsın</option><option value="subject moves away from camera">Karakter kameradan uzaklaşsın</option><option value="subject remains still while camera moves">Kamera hareket ederken karakter sabit kalsın</option></select></div>
+<div class="field"><label for="transition">Kurgu ve sahne geçişi</label><select id="transition"><option value="clean hard cut">Doğrudan kesme</option><option value="smooth dissolve transition">Yumuşak görüntü erimesi</option><option value="fade to black">Siyaha kararma</option><option value="fade in from black">Siyahtan açılma</option><option value="match cut based on shape or movement">Şekil veya harekete dayalı eşleşmeli kesme</option><option value="whip pan transition">Hızlı kamera savrulmasıyla geçiş</option><option value="speed ramp transition">Hız değişimiyle geçiş</option><option value="motivated camera movement transition">Kamera hareketiyle gerekçelendirilmiş geçiş</option><option value="continuous long take with no cut">Kesintisiz uzun çekim</option></select></div>
+<div class="field"><label for="vfx">Görsel efekt yaklaşımı</label><select id="vfx"><option value="invisible photorealistic visual effects integrated seamlessly">Fark edilmeyen, gerçekçi ve kusursuz bütünleşen efekt</option><option value="cinematic 3D CGI integration">Sinematik üç boyutlu bilgisayar görüntüsü</option><option value="realistic particle and atmosphere effects">Gerçekçi parçacık ve atmosfer efektleri</option><option value="accurate camera tracking and perspective matching">Doğru kamera takibi ve perspektif eşleştirmesi</option><option value="physically accurate reflections and shadows">Fiziksel olarak doğru yansımalar ve gölgeler</option><option value="subtle motion blur and realistic lens effects">Hafif hareket bulanıklığı ve gerçekçi lens efektleri</option><option value="no visual effects, practical realism only">Görsel efekt yok, yalnızca gerçek çekim hissi</option></select></div>
+</div>
+<div class="field"><label for="continuity">Korunması gereken ayrıntılar</label><textarea id="continuity" style="min-height:75px" placeholder="Örnek: Karakterin yüzü ve kıyafeti değişmesin. Aracın rengi, yönü ve tasarımı aynı kalsın. Kamera mekânın aynı tarafında olsun."></textarea></div>
+</div>
+</section>
+<aside>
+<div class="panel"><span class="tag">ÜRETİM İSTEMİ</span><h2>İngilizce sinematik istemin</h2><div class="sub">Türkçe seçimlerin teknik karşılıklarıyla birleştirilir.</div><div class="output" id="result">Sahne bilgilerini gir ve “İstemi oluştur” düğmesine bas.</div><div class="actions"><button id="make">İstemi oluştur</button><button class="secondary" id="copy">İstemi kopyala</button></div><div class="note">Bu sürüm, seçtiğin ayarları düzenli bir İngilizce istem hâline getirir. Harici bir yapay zekâ servisine bağlanmadığı için sahneyi kendiliğinden analiz etmez veya görsel üretmez.</div></div>
+<div class="panel"><h2>Teknik kütüphane</h2><p class="sub">Sinematografi kavramlarının kısa Türkçe açıklamaları</p><div class="library">
+<div class="item"><b>Alçak açı</b><p>Kamera öznenin altında kalır. Güç, otorite veya heybet hissini artırabilir.</p></div>
+<div class="item"><b>Yüksek açı</b><p>Kamera öznenin üstündedir. Savunmasızlık, küçüklük veya çevreye hâkimiyet hissi verebilir.</p></div>
+<div class="item"><b>Kuş bakışı</b><p>Kamera tam yukarıdan bakar. Grafik kompozisyon ve mekânsal düzeni vurgular.</p></div>
+<div class="item"><b>Birinci şahıs bakışı</b><p>İzleyici olayları karakterin gözlerinden görür; öznel katılım yaratır.</p></div>
+<div class="item"><b>Omuz üstü plan</b><p>Öndeki karakterin omzu kadraja girer; konuşma ve bakış ilişkisini kurar.</p></div>
+<div class="item"><b>Yakın plan</b><p>Yüz veya önemli nesneye odaklanır; duygu ve ayrıntıyı öne çıkarır.</p></div>
+<div class="item"><b>Netlik aktarımı</b><p>Netlik bir nesneden diğerine geçer; izleyicinin dikkatini yönlendirir.</p></div>
+<div class="item"><b>Alan derinliği</b><p>Görüntüde hangi mesafe aralığının net göründüğünü belirler.</p></div>
+<div class="item"><b>Rembrandt ışığı</b><p>Yüzün gölgeli tarafında küçük üçgen ışık alanı oluşturur.</p></div>
+<div class="item"><b>Kelebek ışığı</b><p>Işık önden ve yukarıdan gelir; burun altında kelebek biçimli gölge oluşur.</p></div>
+<div class="item"><b>Kenarlama ışığı</b><p>Öznenin kenarlarını aydınlatarak arka plandan ayrılmasını sağlar.</p></div>
+<div class="item"><b>Hacimsel ışık</b><p>Pus veya duman içindeki ışık huzmelerini görünür kılar.</p></div>
+<div class="item"><b>Negatif alan</b><p>Özne çevresindeki boşluk, yalnızlık veya gerilim duygusunu güçlendirebilir.</p></div>
+<div class="item"><b>Eşleşmeli kesme</b><p>İki planı benzer şekil, hareket veya kompozisyonla birbirine bağlar.</p></div>
+<div class="item"><b>Hız rampası</b><p>Hareketin hızını plan içinde kontrollü biçimde artırır veya azaltır.</p></div>
+<div class="item"><b>Mizansen</b><p>Oyuncu, nesne, ışık ve dekorun kadraj içindeki bilinçli düzenidir.</p></div>
+<div class="item"><b>Ekran yönü</b><p>Karakterlerin hareket yönünü planlar arasında tutarlı korumaktır.</p></div>
+<div class="item"><b>Üç noktalı ışık</b><p>Ana ışık, dolgu ışığı ve arka ışıkla özneyi şekillendirir.</p></div>
+</div></div>
+</aside>
+</div>
+</main>
+<footer>FRAME// · Görüntü yönetimi, sahne tasarımı ve yapay zekâ istem hazırlama çalışma alanı</footer>
+<script>
+const $=id=>document.getElementById(id);
+function makePrompt(){
+ const scene=$('scene').value.trim();
+ if(!scene){$('result').textContent='Önce sahne fikrini veya mevcut istemini yaz.';return;}
+ const get=id=>$(id).selectedOptions[0].textContent;
+ const value=id=>$(id).value;
+ const lines=[
+ `Create a ${value('type')} shot based on this scene: ${scene}`,
+ `Production tool: ${$('platform').value}.`,
+ `Shot size: ${value('shot')}. Camera angle: ${value('angle')}. Point of view: ${value('pov')}.`,
+ `Camera movement: ${value('movement')}. Lens: ${value('lens')}. Focus and depth of field: ${value('focus')}.`,
+ `Lighting: ${value('light')}. Mood and atmosphere: ${value('mood')}.`,
+ `Color palette: ${value('palette')}. Contrast and image texture: ${value('contrast')}.`,
+ `Subject blocking: ${value('blocking')}. Screen direction: ${value('direction')}.`,
+ `Editing and transition: ${value('transition')}. Visual effects: ${value('vfx')}.`,
+ $('continuity').value.trim()?`Continuity requirements: ${$('continuity').value.trim()}.`:'',
+ `Technical delivery: ${value('ratio')} aspect ratio, ${$('quality').value}.`,
+ `Maintain coherent spatial continuity, realistic lighting interaction, physically plausible shadows and reflections, consistent subject identity, precise composition, and intentional cinematic visual storytelling.`,
+ `Do not add unrequested characters, objects, camera moves, scene changes, text, logos, or visual details. Follow the specified framing and camera orientation precisely.`
+ ].filter(Boolean);
+ $('result').textContent=lines.join('\n\n');
+}
+$('make').addEventListener('click',makePrompt);
+$('copy').addEventListener('click',async()=>{
+ const t=$('result').textContent;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Kopyalandı';setTimeout(()=>$('copy').textContent='İstemi kopyala',1500)}
+ catch(e){$('result').focus?.();alert('Kopyalama desteklenmiyor. İstemi seçip kopyalayabilirsin.')}
+});
+</script>
+</body></html>
